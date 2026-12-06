@@ -30,7 +30,9 @@ public class ItemServiceImpl implements ItemService {
     @Override
     public Item update(Long ownerId, Long itemId, Item item) {
         Item existing = getById(itemId);
-        userRepository.findById(ownerId).orElseThrow(() -> new NotFoundException("User not found"));
+        if (!userRepository.existsById(ownerId)) {
+            throw new NotFoundException("User not found");
+        }
 
         if (existing.getOwner() == null || !Objects.equals(existing.getOwner().getId(), ownerId)) {
             throw new ForbiddenException("Only owner can update item");

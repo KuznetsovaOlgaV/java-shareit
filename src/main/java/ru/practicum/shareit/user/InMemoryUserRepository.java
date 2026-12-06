@@ -42,4 +42,9 @@ public class InMemoryUserRepository implements UserRepository {
     public void deleteById(Long id) {
         users.remove(id);
     }
+
+    @Override
+    public boolean existsById(Long id) {
+        return id != null && users.containsKey(id);
+    }
 }
