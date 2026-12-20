@@ -45,4 +45,8 @@ public class ItemDto {
     public void setRequestId(Long requestId) {
         this.requestId = requestId;
     }
+
+    public Long getRequestId() {
+        return requestId;
+    }
 }
