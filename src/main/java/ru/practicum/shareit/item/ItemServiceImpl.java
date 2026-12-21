@@ -48,6 +48,7 @@ public class ItemServiceImpl implements ItemService {
     @Transactional
     public Item create(Long ownerId, Item item) {
         validate(item);
+        item.setId(null);
         item.setOwner(userRepository.findById(ownerId).orElseThrow(() -> new NotFoundException("Owner not found")));
         return itemRepository.save(item);
     }

@@ -95,7 +95,7 @@ public class BookingServiceImpl implements BookingService {
         return switch (state) {
             case ALL -> bookingRepository.findByBookerIdOrderByStartDesc(bookerId);
             case CURRENT -> bookingRepository
-                    .findByBookerIdAndStartIsBeforeAndEndIsAfterOrderByStartDesc(bookerId, now, now);
+                    .findByBookerIdAndStartIsLessThanEqualAndEndIsGreaterThanEqualOrderByStartDesc(bookerId, now, now);
             case PAST -> bookingRepository.findByBookerIdAndEndIsBeforeOrderByStartDesc(bookerId, now);
             case FUTURE -> bookingRepository.findByBookerIdAndStartIsAfterOrderByStartDesc(bookerId, now);
             case WAITING -> bookingRepository.findByBookerIdAndStatusOrderByStartDesc(
@@ -110,7 +110,7 @@ public class BookingServiceImpl implements BookingService {
         return switch (state) {
             case ALL -> bookingRepository.findByItemOwnerIdOrderByStartDesc(ownerId);
             case CURRENT -> bookingRepository
-                    .findByItemOwnerIdAndStartIsBeforeAndEndIsAfterOrderByStartDesc(ownerId, now, now);
+                    .findByItemOwnerIdAndStartIsLessThanEqualAndEndIsGreaterThanEqualOrderByStartDesc(ownerId, now, now);
             case PAST -> bookingRepository.findByItemOwnerIdAndEndIsBeforeOrderByStartDesc(ownerId, now);
             case FUTURE -> bookingRepository.findByItemOwnerIdAndStartIsAfterOrderByStartDesc(ownerId, now);
             case WAITING -> bookingRepository.findByItemOwnerIdAndStatusOrderByStartDesc(

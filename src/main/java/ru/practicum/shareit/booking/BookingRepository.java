@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findByBookerIdOrderByStartDesc(Long bookerId);
 
-    List<Booking> findByBookerIdAndStartIsBeforeAndEndIsAfterOrderByStartDesc(
+    List<Booking> findByBookerIdAndStartIsLessThanEqualAndEndIsGreaterThanEqualOrderByStartDesc(
             Long bookerId, LocalDateTime start, LocalDateTime end);
 
     List<Booking> findByBookerIdAndEndIsBeforeOrderByStartDesc(Long bookerId, LocalDateTime end);
@@ -19,7 +19,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     List<Booking> findByItemOwnerIdOrderByStartDesc(Long ownerId);
 
-    List<Booking> findByItemOwnerIdAndStartIsBeforeAndEndIsAfterOrderByStartDesc(
+    List<Booking> findByItemOwnerIdAndStartIsLessThanEqualAndEndIsGreaterThanEqualOrderByStartDesc(
             Long ownerId, LocalDateTime start, LocalDateTime end);
 
     List<Booking> findByItemOwnerIdAndEndIsBeforeOrderByStartDesc(Long ownerId, LocalDateTime end);
