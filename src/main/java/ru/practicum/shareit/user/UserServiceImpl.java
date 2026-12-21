@@ -6,8 +6,10 @@ import org.springframework.stereotype.Service;
 import ru.practicum.shareit.exception.ConflictException;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.exception.ValidationException;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 public class UserServiceImpl implements UserService {
     private final UserRepository repository;
 
@@ -16,6 +18,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public User create(User user) {
         validate(user);
         repository.findByEmail(user.getEmail()).ifPresent(u -> {
@@ -25,6 +28,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public User update(Long userId, User user) {
         User existing = getById(userId);
         if (user.getName() != null) {
@@ -56,8 +60,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public void delete(Long userId) {
-        getById(userId);
+        if (!repository.existsById(userId)) {
+            throw new NotFoundException("User not found");
+        }
         repository.deleteById(userId);
     }
 
